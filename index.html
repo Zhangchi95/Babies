@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gina & Charles 🐾 Mini Golden Doodle Royalty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --cream:       #FFF8F0;
+      --warm:        #FFF0DC;
+      --honey:       #E8920A;
+      --golden:      #F5A623;
+      --butter:      #FAD576;
+      --caramel:     #C4742A;
+      --bark:        #5C3317;
+      --bark-light:  #8B5E3C;
+      --lavender:    #C3AEDA;
+      --lavender-l:  #EDE6F5;
+      --sage:        #9DC88D;
+      --sage-l:      #D4EBD0;
+      --peach:       #FFD4B2;
+      --shadow:      rgba(92, 51, 23, 0.15);
+      --r:           20px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      color: var(--bark);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       SUBTLE PAW PRINT BG
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23C4742A' opacity='0.055'%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Ccircle cx='8'  cy='34' r='5.5'/%3E%3Ccircle cx='36' cy='34' r='5.5'/%3E%3Ccircle cx='15' cy='14' r='4.5'/%3E%3Ccircle cx='30' cy='14' r='4.5'/%3E%3Cellipse cx='22' cy='46' rx='11' ry='13'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      background: rgba(255,248,240,0.93);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--butter);
+    }
+
+    .nav-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.4rem;
+      color: var(--caramel);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.05rem;
+      color: var(--bark-light);
+      text-decoration: none;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover { background: var(--butter); color: var(--bark); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      padding-top: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(170deg, #FFF8F0 0%, #FFF0DC 55%, #FFE3C0 100%);
+    }
+
+    /* Floating paw prints */
+    .paw-float {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      8%   { opacity: 0.13; }
+      92%  { opacity: 0.13; }
+      100% { transform: translateY(-120px) rotate(380deg); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .hero-eyebrow {
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--honey);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      color: var(--caramel);
+      line-height: 1.05;
+      margin-bottom: 0.6rem;
+      text-shadow: 4px 4px 0 rgba(196,116,42,0.18);
+    }
+
+    .hero-sub {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--bark-light);
+      margin-bottom: 2.8rem;
+    }
+
+    /* Polaroid pair */
+    .hero-photos {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .polaroid-hero {
+      background: #fff;
+      padding: 11px 11px 46px;
+      box-shadow: 0 10px 35px var(--shadow);
+      border-radius: 3px;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .polaroid-hero:nth-child(1) { transform: rotate(-3.5deg); }
+    .polaroid-hero:nth-child(2) { transform: rotate(2.5deg) translateY(-12px); }
+
+    .polaroid-hero:hover {
+      transform: rotate(0deg) scale(1.07) !important;
+      box-shadow: 0 20px 55px var(--shadow);
+      z-index: 5;
+    }
+
+    .polaroid-hero img {
+      width: 230px;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      border-radius: 1px;
+    }
+
+    .polaroid-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 1rem;
+      color: var(--bark-light);
+    }
+
+    /* tape */
+    .polaroid-hero::before {
+      content: '';
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 26px;
+      background: rgba(250,213,118,0.72);
+      border-radius: 3px;
+      box-shadow: inset 0 0 0 1px rgba(196,116,42,0.18);
+    }
+
+    .scroll-hint {
+      font-family: 'Fredoka One', cursive;
+      color: var(--honey);
+      font-size: 1.05rem;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-9px); }
+    }
+
+    /* ============================================================
+       SHARED SECTION STYLES
+    ============================================================ */
+    .section { padding: 5.5rem 2rem; }
+
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      color: var(--caramel);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-sub {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.15rem;
+      color: var(--bark-light);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 1.2rem auto 0;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 0 0 80px;
+      height: 2px;
+      background: var(--butter);
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       MEET THE PUPS
+    ============================================================ */
+    .meet-section { background: linear-gradient(160deg, var(--cream) 0%, #FFF3E5 100%); }
+
+    .dogs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 3rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .dog-card {
+      background: #fff;
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: 0 10px 40px var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .dog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 55px var(--shadow);
+    }
+
+    .dog-card.gina    { border-top: 6px solid var(--honey); }
+    .dog-card.charles { border-top: 6px solid var(--lavender); }
+
+    .dog-duo-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 190px;
+    }
+
+    .dog-duo-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s;
+    }
+
+    .dog-duo-photos img:hover { transform: scale(1.06); }
+    .dog-duo-photos img:first-child { border-right: 3px solid var(--cream); }
+
+    .dog-body { padding: 1.6rem 1.8rem 1.8rem; }
+
+    .dog-name {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .gina    .dog-name { color: var(--honey); }
+    .charles .dog-name { color: #9D7AC0; }
+
+    .dog-tag {
+      display: inline-block;
+      background: var(--butter);
+      color: var(--caramel);
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.82rem;
+      padding: 0.18rem 0.85rem;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+    }
+
+    .dog-desc {
+      font-size: 0.93rem;
+      color: var(--bark-light);
+      margin-bottom: 1.2rem;
+      line-height: 1.75;
+    }
+
+    .facts { display: flex; flex-direction: column; gap: 0.55rem; }
+
+    .fact {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bark);
+    }
+
+    .fact-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .gina    .fact-icon { background: #FFF3D6; }
+    .charles .fact-icon { background: var(--lavender-l); }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    .gallery-section { background: var(--warm); }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .polaroid-grid {
+      background: #fff;
+      padding: 10px 10px 46px;
+      box-shadow: 0 6px 22px var(--shadow);
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .polaroid-grid:nth-child(1) { transform: rotate(-2.2deg); }
+    .polaroid-grid:nth-child(2) { transform: rotate(1.4deg); }
+    .polaroid-grid:nth-child(3) { transform: rotate(-1.1deg); }
+    .polaroid-grid:nth-child(4) { transform: rotate(2.1deg); }
+    .polaroid-grid:nth-child(5) { transform: rotate(-1.6deg); }
+    .polaroid-grid:nth-child(6) { transform: rotate(0.9deg); }
+
+    .polaroid-grid:hover {
+      transform: rotate(0) scale(1.06) !important;
+      box-shadow: 0 18px 45px var(--shadow);
+      z-index: 10;
+    }
+
+    .polaroid-grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-grid span {
+      position: absolute;
+      bottom: 10px;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 0.85rem;
+      color: var(--bark-light);
+    }
+
+    .polaroid-grid::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 55px;
+      height: 22px;
+      background: rgba(250,213,118,0.65);
+      border-radius: 3px;
+    }
+
+    /* ============================================================
+       LIGHTBOX
+    ============================================================ */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 0 80px rgba(0,0,0,0.6);
+      animation: zoomIn 0.2s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+
+    /* ============================================================
+       GAME SECTION
+    ============================================================ */
+    .game-section {
+      background: linear-gradient(180deg, #D4EBD0 0%, #C5E1BC 100%);
+      text-align: center;
+    }
+
+    .game-wrapper { max-width: 640px; margin: 0 auto; }
+
+    .game-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      padding: 0.65rem 1.6rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-start  { background: var(--honey);    color: #fff; }
+    .btn-reset  { background: var(--lavender); color: var(--bark); }
+
+    #gameCanvas {
+      display: block;
+      margin: 0 auto;
+      border-radius: 18px;
+      box-shadow: 0 16px 55px rgba(0,0,0,0.18);
+      cursor: none;
+      max-width: 100%;
+    }
+
+    .game-stats {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: #fff;
+      border-radius: var(--r);
+      padding: 0.7rem 1.4rem;
+      box-shadow: 0 4px 16px var(--shadow);
+    }
+
+    .stat-lbl {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.78rem;
+      color: var(--bark-light);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .stat-val {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      color: var(--honey);
+      line-height: 1.1;
+    }
+
+    .game-tip {
+      background: rgba(255,255,255,0.85);
+      border-radius: var(--r);
+      padding: 1.1rem 1.6rem;
+      margin-top: 1.3rem;
+      font-size: 0.9rem;
+      color: var(--bark-light);
+      line-height: 1.75;
+      text-align: left;
+    }
+
+    .game-tip strong { color: var(--bark); font-weight: 800; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--caramel);
+      color: var(--peach);
+      text-align: center;
+      padding: 3.5rem 2rem;
+    }
+
+    .footer-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.2rem;
+      color: var(--butter);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-paws { font-size: 2rem; letter-spacing: 0.5rem; margin: 0.9rem 0; }
+    .footer-body { font-family: 'Fredoka One', cursive; font-size: 1rem; opacity: 0.85; }
+    .footer-small { margin-top: 0.6rem; font-size: 0.82rem; opacity: 0.55; }
+
+    /* ============================================================
+       FADE-UP ANIMATIONS (scroll-triggered)
+    ============================================================ */
+    .fu {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fu.vis { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       LANGUAGE SWITCHER
+    ============================================================ */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .lang-btn {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.82rem;
+      padding: 0.22rem 0.65rem;
+      border: 2px solid var(--butter);
+      border-radius: 20px;
+      background: transparent;
+      color: var(--bark-light);
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover  { background: var(--warm); color: var(--bark); }
+    .lang-btn.active { background: var(--butter); color: var(--bark); border-color: var(--honey); font-weight: 900; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 600px) {
+      .nav-links     { display: none; }
+      .polaroid-hero img { width: 155px; height: 155px; }
+      .photo-grid    { grid-template-columns: repeat(2, 1fr); gap: 1.3rem; }
+      .game-wrapper  { padding: 0 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <nav>
+    <a href="#" class="nav-logo">🐾 Gina & Charles</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#meet"    data-i18n="navMeet">Meet Them</a></li>
+        <li><a href="#gallery" data-i18n="navGallery">Gallery</a></li>
+        <li><a href="#game"    data-i18n="navPlay">Play!</a></li>
+      </ul>
+      <div class="lang-switcher">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn"        id="btn-es" onclick="setLang('es')">ES</button>
+        <button class="lang-btn"        id="btn-zh" onclick="setLang('zh')">中文</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <!-- Paw prints injected by JS -->
+    <div id="pawLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-i18n="heroEyebrow">🐾 The Fluffiest Duo on Earth 🐾</p>
+      <h1 class="hero-title">Gina & Charles</h1>
+      <p class="hero-sub" data-i18n="heroSub">Mini Golden Doodle Royalty ✨</p>
+
+      <div class="hero-photos">
+        <div class="polaroid-hero" onclick="openLightbox('brand_assets/GinaCharles1.jpeg')">
+          <img src="brand_assets/GinaCharles1.jpeg" alt="Gina and Charles">
+          <span class="polaroid-caption" data-i18n="heroCap1">the dynamic duo</span>
+        </div>
+        <div class="polaroid-hero" onclick="openLightbox('brand_assets/GinaCharles2.jpeg')">
+          <img src="brand_assets/GinaCharles2.jpeg" alt="Gina and Charles in outfits">
+          <span class="polaroid-caption" data-i18n="heroCap2">dressed to impress</span>
+        </div>
+      </div>
+
+      <p class="scroll-hint" data-i18n="scrollHint">scroll to meet them ↓</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MEET THE PUPS
+  ============================================================ -->
+  <section class="section meet-section" id="meet">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="meetTitle">Meet the Pups</h2>
+      <p class="section-sub" data-i18n="meetSub">Two fluffy hearts, one happy home 🏠</p>
+      <div class="divider"><span>🐾</span></div>
+    </div>
+
+    <div class="dogs-grid">
+
+      <!-- GINA -->
+      <div class="dog-card gina fu">
+        <div class="dog-duo-photos">
+          <img src="brand_assets/Gina1.PNG" alt="Gina" onclick="openLightbox('brand_assets/Gina1.PNG')" style="cursor:zoom-in">
+          <img src="brand_assets/Gina2.jpeg" alt="Gina" onclick="openLightbox('brand_assets/Gina2.jpeg')" style="cursor:zoom-in">
+        </div>
+        <div class="dog-body">
+          <h3 class="dog-name">Gina</h3>
+          <span class="dog-tag" data-i18n="ginaTag">Mini Goldendoodle 🌟</span>
+          <p class="dog-desc" data-i18n="ginaDesc">
+            The original golden girl with irresistible caramel curls and puppy-dog eyes that could melt
+            any heart in the room. Gina balances sass and sweetness perfectly — she'll demand your full
+            attention, then act like she wasn't the one who asked for it. A true queen.
+          </p>
+          <div class="facts">
+            <div class="fact"><span class="fact-icon">🍖</span><span data-i18n="ginaFact1">Favorite thing: all the treats</span></div>
+            <div class="fact"><span class="fact-icon">☀️</span><span data-i18n="ginaFact2">Hobby: sun-soaking & cuddling</span></div>
+            <div class="fact"><span class="fact-icon">👀</span><span data-i18n="ginaFact3">Signature move: the soulful stare</span></div>
+            <div class="fact"><span class="fact-icon">🎨</span><span data-i18n="ginaFact4">Coat: warm caramel gold</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARLES -->
+      <div class="dog-card charles fu" style="transition-delay:0.14s">
+        <div class="dog-duo-photos">
+          <img src="brand_assets/Charles1.jpeg" alt="Charles" onclick="openLightbox('brand_assets/Charles1.jpeg')" style="cursor:zoom-in">
+          <img src="brand_assets/Charles2.jpeg" alt="Charles" onclick="openLightbox('brand_assets/Charles2.jpeg')" style="cursor:zoom-in">
+        </div>
+        <div class="dog-body">
+          <h3 class="dog-name">Charles</h3>
+          <span class="dog-tag" data-i18n="charlesTag">Mini Goldendoodle 🌟</span>
+          <p class="dog-desc" data-i18n="charlesDesc">
+            The cream-colored chaos agent whose tongue simply refuses to stay inside his mouth. Charles
+            operates at maximum energy — unless he's upside-down on the couch (his natural resting state).
+            The goofy, buttery counterpart to Gina's golden glamour.
+          </p>
+          <div class="facts">
+            <div class="fact"><span class="fact-icon">🎾</span><span data-i18n="charlesFact1">Favorite game: 3 a.m. zoomies</span></div>
+            <div class="fact"><span class="fact-icon">🛋️</span><span data-i18n="charlesFact2">Hobby: belly-up sofa lounging</span></div>
+            <div class="fact"><span class="fact-icon">😛</span><span data-i18n="charlesFact3">Signature move: tongue always out</span></div>
+            <div class="fact"><span class="fact-icon">🎨</span><span data-i18n="charlesFact4">Coat: buttery cream fluff</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY
+  ============================================================ -->
+  <section class="section gallery-section" id="gallery">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="galleryTitle">The Gallery</h2>
+      <p class="section-sub" data-i18n="gallerySub">Life is simply better with a golden doodle in it 📸</p>
+      <div class="divider"><span>🐾</span></div>
+    </div>
+
+    <div class="photo-grid">
+      <div class="polaroid-grid fu"                   onclick="openLightbox('brand_assets/Gina1.PNG')">
+        <img src="brand_assets/Gina1.PNG"          alt="Gina"><span data-i18n="galLabel1">Gina 🌟</span>
+      </div>
+      <div class="polaroid-grid fu" style="transition-delay:.09s" onclick="openLightbox('brand_assets/GinaCharles1.jpeg')">
+        <img src="brand_assets/GinaCharles1.jpeg"  alt="Together"><span data-i18n="galLabel2">best friends 🐾</span>
+      </div>
+      <div class="polaroid-grid fu" style="transition-delay:.18s" onclick="openLightbox('brand_assets/Charles1.jpeg')">
+        <img src="brand_assets/Charles1.jpeg"      alt="Charles"><span data-i18n="galLabel3">Charles 💫</span>
+      </div>
+      <div class="polaroid-grid fu" style="transition-delay:.27s" onclick="openLightbox('brand_assets/Gina2.jpeg')">
+        <img src="brand_assets/Gina2.jpeg"         alt="Gina closeup"><span data-i18n="galLabel4">Gina up close 💛</span>
+      </div>
+      <div class="polaroid-grid fu" style="transition-delay:.36s" onclick="openLightbox('brand_assets/GinaCharles2.jpeg')">
+        <img src="brand_assets/GinaCharles2.jpeg"  alt="Both in outfits"><span data-i18n="galLabel5">fashion icons 👗</span>
+      </div>
+      <div class="polaroid-grid fu" style="transition-delay:.45s" onclick="openLightbox('brand_assets/Charles2.jpeg')">
+        <img src="brand_assets/Charles2.jpeg"      alt="Charles relaxing"><span data-i18n="galLabel6">Charles vibing 🌙</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LIGHTBOX
+  ============================================================ -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Photo">
+  </div>
+
+  <!-- ============================================================
+       GAME
+  ============================================================ -->
+  <section class="section game-section" id="game">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="gameTitle">Treat Rain! 🍖</h2>
+      <p class="section-sub" data-i18n="gameSub">Guide Gina & Charles to catch their treats!</p>
+      <div class="divider"><span>🐾</span></div>
+    </div>
+
+    <div class="game-wrapper">
+      <div class="game-btns">
+        <button class="btn btn-start" id="startBtn" data-i18n="startBtn">🎮 Start Game</button>
+        <button class="btn btn-reset" id="resetBtn" data-i18n="resetBtn">🔄 Reset</button>
+      </div>
+
+      <canvas id="gameCanvas" width="600" height="420"></canvas>
+
+      <div class="game-stats">
+        <div class="stat">
+          <div class="stat-lbl" data-i18n="statScore">Score</div>
+          <div class="stat-val" id="scoreDisp">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-lbl" data-i18n="statLives">Lives</div>
+          <div class="stat-val" id="livesDisp">🐾🐾🐾</div>
+        </div>
+        <div class="stat">
+          <div class="stat-lbl" data-i18n="statLevel">Level</div>
+          <div class="stat-val" id="levelDisp">1</div>
+        </div>
+        <div class="stat">
+          <div class="stat-lbl" data-i18n="statBest">Best</div>
+          <div class="stat-val" id="bestDisp">0</div>
+        </div>
+      </div>
+
+      <div class="game-tip" id="gameTip">
+        <strong>How to play:</strong> Move your mouse across the canvas to guide Gina & Charles.
+        Catch the falling treats 🍖🦴🎾⭐ before they hit the ground!
+        Miss 3 treats and it's game over. Score goes up = speed goes up. <strong>Good luck!</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-title">Gina & Charles 🐾</div>
+    <div class="footer-paws">🐾 🐾 🐾 🐾 🐾</div>
+    <p class="footer-body"  data-i18n="footerBody">Made with endless love for two very good dogs</p>
+    <p class="footer-small" data-i18n="footerSmall">Mini Golden Doodle Fan Page • Est. 2024</p>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script>
+    /* -------------------------------------------------------
+       FLOATING PAW PRINTS IN HERO
+    ------------------------------------------------------- */
+    const pawLayer = document.getElementById('pawLayer');
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('span');
+      s.className = 'paw-float';
+      s.textContent = '🐾';
+      s.style.left   = (Math.random() * 100) + '%';
+      s.style.fontSize = (0.9 + Math.random() * 1.5) + 'rem';
+      s.style.animationDuration = (9 + Math.random() * 13) + 's';
+      s.style.animationDelay   = (Math.random() * -22) + 's';
+      pawLayer.appendChild(s);
+    }
+
+    /* -------------------------------------------------------
+       SCROLL FADE-UP
+    ------------------------------------------------------- */
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+    /* -------------------------------------------------------
+       LIGHTBOX
+    ------------------------------------------------------- */
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    /* -------------------------------------------------------
+       GAME — TREAT RAIN
+    ------------------------------------------------------- */
+    const canvas = document.getElementById('gameCanvas');
+    const ctx    = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+
+    /* ---- State ---- */
+    let G = {};          // game state, reset each play
+    let mouseX = W / 2;
+    let raf;
+    let highScore = 0;
+
+    const TREAT_TYPES = [
+      { emoji: '🍖', pts: 1 }, { emoji: '🦴', pts: 1 },
+      { emoji: '🎾', pts: 2 }, { emoji: '⭐', pts: 3 },
+      { emoji: '❤️', pts: 2 }, { emoji: '🍗', pts: 1 },
+    ];
+
+    function freshState() {
+      return {
+        running: false,
+        score: 0, lives: 3, level: 1,
+        frame: 0,
+        dogX: W / 2,
+        speed: 2.8,
+        interval: 88,
+        treats: [],
+        particles: [],
+      };
+    }
+
+    G = freshState();
+
+    /* ---- Utility ---- */
+    function updateUI() {
+      document.getElementById('scoreDisp').textContent = G.score;
+      const hearts = '🐾'.repeat(G.lives) + '🩶'.repeat(Math.max(0, 3 - G.lives));
+      document.getElementById('livesDisp').textContent = hearts || '💔';
+      document.getElementById('levelDisp').textContent = G.level;
+      document.getElementById('bestDisp').textContent  = highScore;
+    }
+
+    function addParticle(x, y, text, color) {
+      G.particles.push({ x, y, text, color, vy: -2.8, life: 1, scale: 1 });
+    }
+
+    function spawnTreat() {
+      const t = TREAT_TYPES[Math.floor(Math.random() * TREAT_TYPES.length)];
+      G.treats.push({
+        x: 32 + Math.random() * (W - 64),
+        y: -28,
+        speed: G.speed + Math.random() * 1.8,
+        wobble: Math.random() * Math.PI * 2,
+        type: t,
+      });
+    }
+
+    /* ---- Drawing helpers ---- */
+    function hex2rgb(hex, a) {
+      const r = parseInt(hex.slice(1,3),16),
+            g = parseInt(hex.slice(3,5),16),
+            b = parseInt(hex.slice(5,7),16);
+      return `rgba(${r},${g},${b},${a})`;
+    }
+
+    function drawBackground() {
+      // Sky
+      const sky = ctx.createLinearGradient(0, 0, 0, H * 0.68);
+      sky.addColorStop(0, '#C8E6C9');
+      sky.addColorStop(1, '#E8F5E9');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H * 0.68);
+
+      // Clouds
+      [[75, 45, 70], [280, 30, 95], [490, 52, 60]].forEach(([cx,cy,cw]) => {
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.beginPath();
+        ctx.ellipse(cx,          cy,     cw*0.48, cw*0.2,  0, 0, Math.PI*2);
+        ctx.ellipse(cx - cw*0.18, cy+4,  cw*0.3,  cw*0.18, 0, 0, Math.PI*2);
+        ctx.ellipse(cx + cw*0.2,  cy+4,  cw*0.33, cw*0.18, 0, 0, Math.PI*2);
+        ctx.fill();
+      });
+
+      // Ground
+      const ground = ctx.createLinearGradient(0, H*0.68, 0, H);
+      ground.addColorStop(0, '#7DC47E');
+      ground.addColorStop(0.4, '#5DB860');
+      ground.addColorStop(1,   '#4DAF52');
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, H*0.68, W, H*0.32);
+
+      // Grass blades
+      ctx.fillStyle = '#88D488';
+      for (let i = 0; i <= W; i += 14) {
+        const h = 7 + Math.sin(i * 0.31 + G.frame * 0.022) * 4;
+        ctx.fillRect(i, H*0.68 - h, 3, h);
+      }
+    }
+
+    /**
+     * Draw a cute golden-doodle face at (x, y)
+     * color   = fur hex e.g. '#D4863A'
+     * lighter = highlight hex
+     * name    = label
+     */
+    function drawDoodle(x, y, color, lighter, name) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.1)';
+      ctx.beginPath();
+      ctx.ellipse(0, 26, 28, 8, 0, 0, Math.PI*2);
+      ctx.fill();
+
+      // Body
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(0, 8, 22, 17, 0, 0, Math.PI*2);
+      ctx.fill();
+
+      // Tail (wags)
+      const wag = Math.sin(G.frame * 0.28) * 18;
+      ctx.save();
+      ctx.translate(18, 0);
+      ctx.rotate(wag * Math.PI / 180);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(0, -14, 5, 16, 0.2, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+
+      // Curly ear L
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(-20, -10, 9, 16, -0.25, 0, Math.PI*2);
+      ctx.fill();
+
+      // Curly ear R
+      ctx.beginPath();
+      ctx.ellipse(12, -10, 9, 16, 0.25, 0, Math.PI*2);
+      ctx.fill();
+
+      // Head
+      ctx.beginPath();
+      ctx.arc(-4, -18, 19, 0, Math.PI*2);
+      ctx.fill();
+
+      // Top tuft (fluff)
+      ctx.fillStyle = lighter;
+      for (let i = 0; i < 5; i++) {
+        ctx.beginPath();
+        ctx.arc(-12 + i * 5, -32 - Math.abs(Math.sin(i)) * 4, 6, 0, Math.PI*2);
+        ctx.fill();
+      }
+      // Body fluff
+      ctx.fillStyle = lighter;
+      [-12, -2, 8].forEach((fx, fi) => {
+        [-15, -22].forEach(fy => {
+          ctx.beginPath();
+          ctx.arc(fx, fy, 5, 0, Math.PI*2);
+          ctx.fill();
+        });
+      });
+
+      // Eyes
+      ctx.fillStyle = '#1A0900';
+      ctx.beginPath(); ctx.arc(-10, -20, 4.5, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(  3, -20, 4.5, 0, Math.PI*2); ctx.fill();
+
+      // Eye shine
+      ctx.fillStyle = 'white';
+      ctx.beginPath(); ctx.arc(-8.5, -21.5, 1.9, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(  4.5,-21.5, 1.9, 0, Math.PI*2); ctx.fill();
+
+      // Nose
+      ctx.fillStyle = '#1A0900';
+      ctx.beginPath();
+      ctx.ellipse(-3.5, -13, 5, 3.5, 0, 0, Math.PI*2);
+      ctx.fill();
+
+      // Mouth
+      ctx.strokeStyle = '#1A0900';
+      ctx.lineWidth   = 1.8;
+      ctx.beginPath();
+      ctx.arc(-3.5, -11, 6.5, 0.08*Math.PI, 0.92*Math.PI);
+      ctx.stroke();
+
+      // Legs
+      ctx.fillStyle = color;
+      [-14, -5, 4, 13].forEach((lx, li) => {
+        const bob = Math.sin(G.frame * 0.15 + li * 1.1) * 2;
+        ctx.fillRect(lx - 3, 18 + bob, 6, 13);
+        ctx.beginPath();
+        ctx.ellipse(lx, 33 + bob, 5, 3, 0, 0, Math.PI*2);
+        ctx.fill();
+      });
+
+      // Name tag
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.beginPath();
+      ctx.roundRect(-24, 38, 48, 18, 6);
+      ctx.fill();
+      ctx.fillStyle = '#5C3317';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(name, 0, 51);
+
+      ctx.restore();
+    }
+
+    function drawDogs() {
+      const gX = G.dogX - 38;
+      const cX = G.dogX + 38;
+      const dY = H - 78;
+      drawDoodle(gX, dY, '#D4863A', '#EBA85C', 'Gina');
+      drawDoodle(cX, dY, '#F2DFBF', '#FFF3E0', 'Charles');
+    }
+
+    function drawTreats() {
+      G.treats.forEach(t => {
+        ctx.save();
+        ctx.font = '26px serif';
+        ctx.textAlign    = 'center';
+        ctx.textBaseline = 'middle';
+        const wx = Math.sin(t.wobble + G.frame * 0.05) * 3;
+        ctx.fillText(t.type.emoji, t.x + wx, t.y);
+        ctx.restore();
+      });
+    }
+
+    function drawParticles() {
+      G.particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.font  = `bold ${Math.round(15 * p.scale)}px sans-serif`;
+        ctx.fillStyle    = p.color || '#E8920A';
+        ctx.textAlign    = 'center';
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      });
+    }
+
+    /* ---- Draw idle / title screen ---- */
+    function drawIdle() {
+      ctx.clearRect(0, 0, W, H);
+      drawBackground();
+      // Dogs sit in center
+      const dY = H - 78;
+      drawDoodle(W/2 - 38, dY, '#D4863A', '#EBA85C', 'Gina');
+      drawDoodle(W/2 + 38, dY, '#F2DFBF', '#FFF3E0', 'Charles');
+
+      ctx.fillStyle = 'rgba(255,248,240,0.78)';
+      ctx.beginPath();
+      ctx.roundRect(W/2-195, H/2-82, 390, 130, 22);
+      ctx.fill();
+
+      ctx.font      = 'bold 38px Georgia, serif';
+      ctx.fillStyle = '#C4742A';
+      ctx.textAlign = 'center';
+      ctx.fillText(LANGS[currentLang].canvasTitle, W/2, H/2 - 28);
+
+      ctx.font      = '18px sans-serif';
+      ctx.fillStyle = '#8B5E3C';
+      ctx.fillText(LANGS[currentLang].canvasPress, W/2, H/2 + 12);
+      ctx.fillText(LANGS[currentLang].canvasGuide, W/2, H/2 + 38);
+    }
+
+    /* ---- Game over screen ---- */
+    function drawGameOver() {
+      ctx.fillStyle = 'rgba(0,0,0,0.52)';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.font      = 'bold 44px Georgia, serif';
+      ctx.fillStyle = 'white';
+      ctx.textAlign = 'center';
+      ctx.fillText(LANGS[currentLang].canvasGameOver, W/2, H/2 - 64);
+
+      ctx.font      = '26px sans-serif';
+      ctx.fillStyle = '#FAD576';
+      ctx.fillText(`${LANGS[currentLang].canvasScore}: ${G.score}`, W/2, H/2);
+      ctx.fillText(`${LANGS[currentLang].canvasHighScore}: ${highScore}`, W/2, H/2 + 42);
+
+      ctx.font      = '18px sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.fillText(LANGS[currentLang].canvasTryAgain, W/2, H/2 + 96);
+    }
+
+    /* ---- Main loop ---- */
+    function loop() {
+      if (!G.running) return;
+      G.frame++;
+
+      // Spawn
+      if (G.frame % G.interval === 0) {
+        spawnTreat();
+        if (G.level > 2 && Math.random() < 0.35) spawnTreat();
+        if (G.level > 4 && Math.random() < 0.25) spawnTreat();
+      }
+
+      // Smooth dog follow
+      G.dogX += (mouseX - G.dogX) * 0.14;
+      G.dogX  = Math.max(60, Math.min(W - 60, G.dogX));
+
+      // Catch zone
+      const catchL  = G.dogX - 66;
+      const catchR  = G.dogX + 66;
+      const catchTop = H - 130;
+
+      // Update treats
+      G.treats = G.treats.filter(t => {
+        t.y += t.speed;
+
+        // Caught?
+        if (t.y > catchTop && t.y < H - 50 && t.x > catchL && t.x < catchR) {
+          G.score += t.type.pts;
+          addParticle(t.x, t.y - 30, `+${t.type.pts} ${LANGS[currentLang].canvasYum}`, '#E8920A');
+
+          const nl = Math.floor(G.score / 10) + 1;
+          if (nl > G.level) {
+            G.level    = nl;
+            G.speed    = 2.8 + G.level * 0.55;
+            G.interval = Math.max(38, 88 - G.level * 7);
+            addParticle(W/2, H/2, `${LANGS[currentLang].canvasLevel} ${G.level}! 🎉`, '#C4742A');
+          }
+          updateUI();
+          return false;
+        }
+
+        // Missed?
+        if (t.y > H + 20) {
+          G.lives--;
+          addParticle(t.x, H - 55, LANGS[currentLang].canvasOhNo, '#E57373');
+          updateUI();
+          if (G.lives <= 0) { endGame(); return false; }
+          return false;
+        }
+        return true;
+      });
+
+      // Update particles
+      G.particles = G.particles.filter(p => {
+        p.y    += p.vy;
+        p.vy   *= 0.93;
+        p.life -= 0.024;
+        p.scale = Math.min(1.3, p.scale + 0.025);
+        return p.life > 0;
+      });
+
+      // Draw
+      ctx.clearRect(0, 0, W, H);
+      drawBackground();
+      drawTreats();
+      drawDogs();
+      drawParticles();
+
+      // Dotted guide line
+      ctx.strokeStyle = 'rgba(232,146,10,0.35)';
+      ctx.lineWidth   = 1.5;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(G.dogX, 0);
+      ctx.lineTo(G.dogX, H - 140);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      raf = requestAnimationFrame(loop);
+    }
+
+    function endGame() {
+      G.running = false;
+      cancelAnimationFrame(raf);
+      if (G.score > highScore) highScore = G.score;
+      updateUI();
+
+      ctx.clearRect(0, 0, W, H);
+      drawBackground();
+      drawDogs();
+      drawGameOver();
+
+      document.getElementById('startBtn').textContent = LANGS[currentLang].startBtnAgain;
+    }
+
+    function startGame() {
+      cancelAnimationFrame(raf);
+      G = freshState();
+      G.running = true;
+      G.dogX    = mouseX;
+      updateUI();
+      document.getElementById('startBtn').textContent = LANGS[currentLang].startBtnPlaying;
+      loop();
+    }
+
+    function resetGame() {
+      cancelAnimationFrame(raf);
+      G = freshState();
+      updateUI();
+      document.getElementById('startBtn').textContent = LANGS[currentLang].startBtn;
+      drawIdle();
+    }
+
+    // Controls
+    canvas.addEventListener('mousemove', e => {
+      const r = canvas.getBoundingClientRect();
+      mouseX = (e.clientX - r.left) * (W / r.width);
+    });
+
+    canvas.addEventListener('touchmove', e => {
+      e.preventDefault();
+      const r = canvas.getBoundingClientRect();
+      mouseX = (e.touches[0].clientX - r.left) * (W / r.width);
+    }, { passive: false });
+
+    document.getElementById('startBtn').addEventListener('click', startGame);
+    document.getElementById('resetBtn').addEventListener('click', resetGame);
+
+    /* -------------------------------------------------------
+       TRANSLATIONS
+    ------------------------------------------------------- */
+    const LANGS = {
+      en: {
+        navMeet: 'Meet Them', navGallery: 'Gallery', navPlay: 'Play!',
+        heroEyebrow: '🐾 The Fluffiest Duo on Earth 🐾',
+        heroSub: 'Mini Golden Doodle Royalty ✨',
+        heroCap1: 'the dynamic duo', heroCap2: 'dressed to impress',
+        scrollHint: 'scroll to meet them ↓',
+        meetTitle: 'Meet the Pups',
+        meetSub: 'Two fluffy hearts, one happy home 🏠',
+        ginaTag: 'Mini Goldendoodle 🌟',
+        ginaDesc: "The original golden girl with irresistible caramel curls and puppy-dog eyes that could melt any heart in the room. Gina balances sass and sweetness perfectly — she'll demand your full attention, then act like she wasn't the one who asked for it. A true queen.",
+        ginaFact1: 'Favorite thing: all the treats',
+        ginaFact2: 'Hobby: sun-soaking & cuddling',
+        ginaFact3: 'Signature move: the soulful stare',
+        ginaFact4: 'Coat: warm caramel gold',
+        charlesTag: 'Mini Goldendoodle 🌟',
+        charlesDesc: "The cream-colored chaos agent whose tongue simply refuses to stay inside his mouth. Charles operates at maximum energy — unless he's upside-down on the couch (his natural resting state). The goofy, buttery counterpart to Gina's golden glamour.",
+        charlesFact1: 'Favorite game: 3 a.m. zoomies',
+        charlesFact2: 'Hobby: belly-up sofa lounging',
+        charlesFact3: 'Signature move: tongue always out',
+        charlesFact4: 'Coat: buttery cream fluff',
+        galleryTitle: 'The Gallery',
+        gallerySub: 'Life is simply better with a golden doodle in it 📸',
+        galLabel1: 'Gina 🌟', galLabel2: 'best friends 🐾', galLabel3: 'Charles 💫',
+        galLabel4: 'Gina up close 💛', galLabel5: 'fashion icons 👗', galLabel6: 'Charles vibing 🌙',
+        gameTitle: 'Treat Rain! 🍖',
+        gameSub: 'Guide Gina & Charles to catch their treats!',
+        startBtn: '🎮 Start Game', startBtnPlaying: '🎮 Playing...', startBtnAgain: '🎮 Play Again',
+        resetBtn: '🔄 Reset',
+        statScore: 'Score', statLives: 'Lives', statLevel: 'Level', statBest: 'Best',
+        gameTip: '<strong>How to play:</strong> Move your mouse across the canvas to guide Gina & Charles. Catch the falling treats 🍖🦴🎾⭐ before they hit the ground! Miss 3 treats and it\'s game over. Score goes up = speed goes up. <strong>Good luck!</strong>',
+        canvasTitle: 'Treat Rain! 🍖',
+        canvasPress: 'Press Start Game to play',
+        canvasGuide: 'Move your mouse to guide the pups!',
+        canvasGameOver: 'Game Over! 🐾',
+        canvasScore: 'Score', canvasHighScore: 'High Score',
+        canvasTryAgain: 'Press Start Game to try again!',
+        canvasYum: 'Yum!', canvasOhNo: 'Oh no! 😢', canvasLevel: 'Level',
+        footerBody: 'Made with endless love for two very good dogs',
+        footerSmall: 'Mini Golden Doodle Fan Page • Est. 2024',
+      },
+      es: {
+        navMeet: 'Conócelos', navGallery: 'Galería', navPlay: '¡Jugar!',
+        heroEyebrow: '🐾 El Dúo Más Esponjoso del Mundo 🐾',
+        heroSub: 'Realeza Mini Golden Doodle ✨',
+        heroCap1: 'el dúo dinámico', heroCap2: 'de punta en blanco',
+        scrollHint: 'desplázate para conocerlos ↓',
+        meetTitle: 'Conoce a los Perritos',
+        meetSub: 'Dos corazones esponjosos, un hogar feliz 🏠',
+        ginaTag: 'Mini Goldendoodle 🌟',
+        ginaDesc: 'La chica dorada original con rizos de caramelo irresistibles y ojitos que derriten cualquier corazón. Gina equilibra la actitud y la ternura a la perfección — exige toda tu atención y luego actúa como si no hubiera sido ella. Una verdadera reina.',
+        ginaFact1: 'Favorito: todos los snacks',
+        ginaFact2: 'Hobby: tomar el sol y acurrucarse',
+        ginaFact3: 'Movimiento distintivo: la mirada profunda',
+        ginaFact4: 'Pelaje: dorado caramelo cálido',
+        charlesTag: 'Mini Goldendoodle 🌟',
+        charlesDesc: 'El agente del caos color crema cuya lengua se niega a quedarse dentro de la boca. Charles funciona a máxima energía — a menos que esté boca arriba en el sofá (su posición natural de descanso). El payaso mantequilloso y contraparte de la elegancia de Gina.',
+        charlesFact1: 'Juego favorito: carreras a las 3 a.m.',
+        charlesFact2: 'Hobby: holgazanear boca arriba en el sofá',
+        charlesFact3: 'Movimiento distintivo: lengua siempre afuera',
+        charlesFact4: 'Pelaje: pelusa cremosa y suave',
+        galleryTitle: 'La Galería',
+        gallerySub: 'La vida es mejor con un golden doodle 📸',
+        galLabel1: 'Gina 🌟', galLabel2: 'mejores amigos 🐾', galLabel3: 'Charles 💫',
+        galLabel4: 'Gina de cerca 💛', galLabel5: 'íconos de la moda 👗', galLabel6: 'Charles relajado 🌙',
+        gameTitle: '¡Lluvia de Snacks! 🍖',
+        gameSub: '¡Ayuda a Gina & Charles a atrapar sus snacks!',
+        startBtn: '🎮 Iniciar Juego', startBtnPlaying: '🎮 Jugando...', startBtnAgain: '🎮 Jugar de Nuevo',
+        resetBtn: '🔄 Reiniciar',
+        statScore: 'Puntos', statLives: 'Vidas', statLevel: 'Nivel', statBest: 'Récord',
+        gameTip: '<strong>Cómo jugar:</strong> Mueve el ratón por el canvas para guiar a Gina & Charles. ¡Atrapa los snacks 🍖🦴🎾⭐ antes de que toquen el suelo! Si pierdes 3 snacks, el juego termina. Más puntos = más velocidad. <strong>¡Buena suerte!</strong>',
+        canvasTitle: '¡Lluvia de Snacks! 🍖',
+        canvasPress: 'Presiona Iniciar Juego para comenzar',
+        canvasGuide: '¡Mueve el ratón para guiar a los perritos!',
+        canvasGameOver: '¡Juego Terminado! 🐾',
+        canvasScore: 'Puntos', canvasHighScore: 'Récord',
+        canvasTryAgain: '¡Presiona Iniciar Juego para intentarlo de nuevo!',
+        canvasYum: '¡Ñam!', canvasOhNo: '¡Ay no! 😢', canvasLevel: 'Nivel',
+        footerBody: 'Hecho con amor infinito para dos perros muy buenos',
+        footerSmall: 'Fan Page de Mini Golden Doodle • Est. 2024',
+      },
+      zh: {
+        navMeet: '认识他们', navGallery: '相册', navPlay: '玩游戏！',
+        heroEyebrow: '🐾 世界上最毛绒绒的二人组 🐾',
+        heroSub: '迷你贵宾金毛组合 ✨',
+        heroCap1: '黄金搭档', heroCap2: '盛装出行',
+        scrollHint: '向下滚动认识他们 ↓',
+        meetTitle: '认识小狗们',
+        meetSub: '两颗毛茸茸的心，一个温馨的家 🏠',
+        ginaTag: '迷你贵宾金毛 🌟',
+        ginaDesc: '金色女孩Gina有着令人无法抗拒的焦糖卷毛和融化人心的狗狗眼神。她完美地平衡着傲娇与甜蜜——她会要求你全部的注意力，然后假装自己根本没有开口。真正的女王。',
+        ginaFact1: '最爱：所有的零食',
+        ginaFact2: '爱好：晒太阳和撒娇',
+        ginaFact3: '招牌动作：深情凝视',
+        ginaFact4: '毛色：温暖焦糖金',
+        charlesTag: '迷你贵宾金毛 🌟',
+        charlesDesc: '奶油色的捣蛋鬼Charles，那条舌头就是不愿意缩回嘴里。他以最大能量运转——除非他肚皮朝上躺在沙发上（他的自然休息姿势）。他是Gina金色优雅的搞怪奶油色对应体。',
+        charlesFact1: '最爱游戏：凌晨三点的狂奔',
+        charlesFact2: '爱好：肚皮朝上躺沙发',
+        charlesFact3: '招牌动作：舌头永远伸出来',
+        charlesFact4: '毛色：奶油绒毛',
+        galleryTitle: '相册',
+        gallerySub: '有贵宾金毛的生活更美好 📸',
+        galLabel1: 'Gina 🌟', galLabel2: '最好的朋友 🐾', galLabel3: 'Charles 💫',
+        galLabel4: 'Gina 特写 💛', galLabel5: '时尚偶像 👗', galLabel6: 'Charles 放松时光 🌙',
+        gameTitle: '零食雨！🍖',
+        gameSub: '帮助 Gina 和 Charles 接住他们的零食！',
+        startBtn: '🎮 开始游戏', startBtnPlaying: '🎮 游戏中...', startBtnAgain: '🎮 再玩一次',
+        resetBtn: '🔄 重置',
+        statScore: '得分', statLives: '生命', statLevel: '等级', statBest: '最高分',
+        gameTip: '<strong>游戏说明：</strong>在画布上移动鼠标来引导 Gina 和 Charles。在零食 🍖🦴🎾⭐ 落地前接住它们！漏掉3个零食游戏结束。分数越高速度越快。<strong>加油！</strong>',
+        canvasTitle: '零食雨！🍖',
+        canvasPress: '点击"开始游戏"来玩',
+        canvasGuide: '移动鼠标引导小狗们！',
+        canvasGameOver: '游戏结束！🐾',
+        canvasScore: '得分', canvasHighScore: '最高分',
+        canvasTryAgain: '点击"开始游戏"再试一次！',
+        canvasYum: '太好吃！', canvasOhNo: '哦不！😢', canvasLevel: '等级',
+        footerBody: '用无尽的爱为两只非常乖的狗狗制作',
+        footerSmall: '迷你贵宾金毛粉丝页 • 成立于 2024',
+      },
+    };
+
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+
+      // Update active button
+      ['en', 'es', 'zh'].forEach(l =>
+        document.getElementById('btn-' + l).classList.toggle('active', l === lang)
+      );
+
+      const t = LANGS[lang];
+
+      // Swap all plain-text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      // Swap innerHTML for rich-text elements
+      document.getElementById('gameTip').innerHTML = t.gameTip;
+
+      // Keep button labels in sync with game state
+      const sb = document.getElementById('startBtn');
+      if (G.running) {
+        sb.textContent = t.startBtnPlaying;
+      } else if (G.score > 0 || G.lives < 3) {
+        sb.textContent = t.startBtnAgain;
+      } else {
+        sb.textContent = t.startBtn;
+      }
+
+      // Redraw canvas so in-canvas text updates immediately
+      if (!G.running) drawIdle();
+    }
+
+    // Init idle screen
+    // Give fonts a moment to load first
+    document.fonts.ready.then(drawIdle);
+  </script>
+</body>
+</html>
